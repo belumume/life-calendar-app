@@ -50,7 +50,7 @@ export default function JournalEntryForm(props: JournalEntryFormProps) {
       setGratitude([]);
     } catch (error) {
       if (error instanceof z.ZodError) {
-        setValidationError(error.errors[0].message);
+        setValidationError(error.issues[0].message);
       }
     }
   };
@@ -67,7 +67,7 @@ export default function JournalEntryForm(props: JournalEntryFormProps) {
       }
     } catch (error) {
       if (error instanceof z.ZodError) {
-        setValidationError(error.errors[0].message);
+        setValidationError(error.issues[0].message);
       }
     }
   };
@@ -86,7 +86,7 @@ export default function JournalEntryForm(props: JournalEntryFormProps) {
       setAchievementInput("");
     } catch (error) {
       if (error instanceof z.ZodError) {
-        setValidationError(error.errors[0].message);
+        setValidationError(error.issues[0].message);
       }
     }
   };
@@ -105,7 +105,7 @@ export default function JournalEntryForm(props: JournalEntryFormProps) {
       setGratitudeInput("");
     } catch (error) {
       if (error instanceof z.ZodError) {
-        setValidationError(error.errors[0].message);
+        setValidationError(error.issues[0].message);
       }
     }
   };

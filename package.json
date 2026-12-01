@@ -25,7 +25,7 @@
     "solid-js": "^1.9.3",
     "vinxi": "^0.5.7",
     "workbox-window": "^7.3.0",
-    "zod": "^3.25.71"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.48.2",
@@ -49,6 +49,7 @@
     "node": ">=20"
   },
   "overrides": {
-    "h3": "^1.15.11"
+    "h3": "^1.15.11",
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.10"
   }
 }
