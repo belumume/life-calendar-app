@@ -60,7 +60,7 @@ export default function GoalForm(props: GoalFormProps) {
       setMilestones([]);
     } catch (error) {
       if (error instanceof z.ZodError) {
-        setValidationError(error.errors[0].message);
+        setValidationError(error.issues[0].message);
       }
     }
   };

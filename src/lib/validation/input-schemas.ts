@@ -144,7 +144,7 @@ export const GoalFormSchema = z.object({
   })).optional(),
 });
 
-export type GoalFormData = z.infer<typeof GoalFormSchema>;
+export type GoalFormData = z.input<typeof GoalFormSchema>;
 
 export const GoalProgressSchema = z.number()
   .min(0, 'Progress cannot be negative')

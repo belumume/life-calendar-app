@@ -88,7 +88,7 @@ export function useFormValidation<T extends Record<string, any>>(
       return true;
     } catch (error) {
       if (error instanceof z.ZodError) {
-        const fieldError = error.errors.find(e => e.path[0] === field);
+        const fieldError = error.issues.find(e => e.path[0] === field);
         if (fieldError) {
           setFieldError(field, fieldError.message);
         }
@@ -112,7 +112,7 @@ export function useFormValidation<T extends Record<string, any>>(
     } catch (error) {
       if (error instanceof z.ZodError) {
         const errors: Partial<Record<keyof T, string>> = {};
-        error.errors.forEach(err => {
+        error.issues.forEach(err => {
           const field = err.path[0] as keyof T;
           if (field && !errors[field]) {
             errors[field] = err.message;
@@ -122,8 +122,8 @@ export function useFormValidation<T extends Record<string, any>>(
         setFormErrors(errors);
         
         // Set first error as general validation error
-        if (error.errors.length > 0) {
-          setValidationError(error.errors[0].message);
+        if (error.issues.length > 0) {
+          setValidationError(error.issues[0].message);
         }
       }
       return false;

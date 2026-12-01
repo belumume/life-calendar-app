@@ -38,7 +38,7 @@ export default function Setup() {
       console.error("Setup error:", err);
       if (err instanceof z.ZodError) {
         // Show the first validation error
-        setError(err.errors[0].message);
+        setError(err.issues[0].message);
       } else if (err instanceof Error) {
         setError(err.message);
       } else {
