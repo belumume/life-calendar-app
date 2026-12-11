@@ -52,7 +52,7 @@ The application has a working implementation with:
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 18+ 
+- Node.js 22.12+
 - npm or pnpm
 
 ### Development
