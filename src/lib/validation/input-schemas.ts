@@ -93,25 +93,6 @@ export const JournalEntryFormSchema = z.object({
   gratitude: z.array(ListItemSchema).optional(),
 });
 
-// Sanitization utilities
-export const sanitizeHtml = (input: string): string => {
-  // Basic HTML entity encoding
-  return input
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-};
-
-export const sanitizeForDisplay = (input: string): string => {
-  // Remove any potential script tags or dangerous content
-  return sanitizeHtml(input)
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-    .replace(/javascript:/gi, '')
-    .replace(/on\w+\s*=/gi, '');
-};
-
 // Helper to sanitize input while preserving structure
 export const sanitizeInput = (input: string): string => {
   return input.trim().replace(/\s+/g, ' ');

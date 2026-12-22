@@ -1,6 +1,5 @@
 import { Show, For } from "solid-js";
 import type { JournalEntry } from "../lib/validation/schemas";
-import { sanitizeForDisplay } from "../lib/validation/input-schemas";
 
 interface JournalEntryDisplayProps {
   entry: JournalEntry;
@@ -33,7 +32,7 @@ export default function JournalEntryDisplay(props: JournalEntryDisplayProps) {
       </Show>
       
       <div class="entry-content">
-        {sanitizeForDisplay(entry().content)}
+        {entry().content}
       </div>
       
       <Show when={mood()}>

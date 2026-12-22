@@ -2,7 +2,6 @@ import { createSignal, For, Show, onMount, createMemo, createEffect } from "soli
 import { A, useNavigate } from "@solidjs/router";
 import { appService } from "../../lib/services/app-service";
 import type { JournalEntry } from "../../lib/validation/schemas";
-import { sanitizeForDisplay } from "../../lib/validation/input-schemas";
 import { useApp } from "../../lib/context/AppContext";
 import JournalEntryForm from "../../components/JournalEntryForm";
 import JournalEntryDisplay from "../../components/JournalEntryDisplay";
